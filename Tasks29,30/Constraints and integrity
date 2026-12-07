@@ -1,0 +1,47 @@
+USE company_db;
+
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100)
+);
+
+INSERT INTO departments VALUES
+(1, 'CSE'),
+(2, 'IT'),
+(3, 'HR'),
+(4, 'Finance');
+
+CREATE TABLE employee_details (
+    employee_id INT PRIMARY KEY,
+    email VARCHAR(100) UNIQUE,
+    employee_name VARCHAR(100) NOT NULL,
+    age INT CHECK (age >= 18),
+    salary DECIMAL(10,2) DEFAULT 15000,
+    department_id INT,
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+INSERT INTO employee_details
+(employee_id, email, employee_name, age, salary, department_id)
+VALUES
+(1, 'rahul@gmail.com', 'Rahul', 22, 35000, 1),
+(2, 'priya@gmail.com', 'Priya', 23, 40000, 2),
+(3, 'arjun@gmail.com', 'Arjun', 25, 45000, 1),
+(4, 'sneha@gmail.com', 'Sneha', 24, 30000, 3);
+
+INSERT INTO employee_details
+VALUES (5, 'rahul@gmail.com', 'Kiran', 22, 25000, 2);
+
+INSERT INTO employee_details
+VALUES (6, 'kiran@gmail.com', NULL, 23, 30000, 2);
+
+INSERT INTO employee_details
+(employee_id, email, employee_name, age, department_id)
+VALUES
+(8, 'divya@gmail.com', 'Divya', 21, 3);
+
+SELECT * FROM employee_details
+WHERE employee_id = 8;
+
+DELETE FROM departments
+WHERE department_id = 1;

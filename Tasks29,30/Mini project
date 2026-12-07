@@ -1,0 +1,163 @@
+CREATE DATABASE training_institute_db;
+
+USE training_institute_db;
+
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100)
+);
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(15),
+    department_id INT,
+    admission_date DATE,
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100),
+    course_fee DECIMAL(10,2),
+    duration_months INT
+);
+
+CREATE TABLE trainers (
+    trainer_id INT PRIMARY KEY,
+    trainer_name VARCHAR(100),
+    specialization VARCHAR(100),
+    salary DECIMAL(10,2)
+);
+
+CREATE TABLE enrollments (
+    enrollment_id INT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    trainer_id INT,
+    enrollment_date DATE,
+    amount_paid DECIMAL(10,2),
+    status VARCHAR(30),
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (course_id) REFERENCES courses(course_id),
+    FOREIGN KEY (trainer_id) REFERENCES trainers(trainer_id)
+);
+
+INSERT INTO departments VALUES
+(1, 'CSE'),
+(2, 'IT'),
+(3, 'ECE'),
+(4, 'AI');
+
+INSERT INTO students VALUES
+(101, 'Rahul', 'rahul@gmail.com', '9876543210', 1, '2026-01-10'),
+(102, 'Priya', 'priya@gmail.com', '9876543211', 2, '2026-01-12'),
+(103, 'Arjun', 'arjun@gmail.com', '9876543212', 1, '2026-01-15'),
+(104, 'Sneha', 'sneha@gmail.com', '9876543213', 4, '2026-01-18'),
+(105, 'Kiran', 'kiran@gmail.com', '9876543214', 3, '2026-01-20'),
+(106, 'Anjali', 'anjali@gmail.com', '9876543215', 1, '2026-01-22'),
+(107, 'Vijay', 'vijay@gmail.com', '9876543216', 2, '2026-01-25'),
+(108, 'Divya', 'divya@gmail.com', '9876543217', 4, '2026-01-28'),
+(109, 'Ramesh', 'ramesh@gmail.com', '9876543218', 3, '2026-02-01'),
+(110, 'Pooja', 'pooja@gmail.com', '9876543219', 1, '2026-02-05'),
+(111, 'Manoj', 'manoj@gmail.com', '9876543220', 2, '2026-02-06');
+
+INSERT INTO courses VALUES
+(1, 'Java Full Stack', 30000, 6),
+(2, 'Python Programming', 20000, 4),
+(3, 'Data Science', 40000, 8),
+(4, 'Web Development', 15000, 3),
+(5, 'SQL', 10000, 2);
+
+INSERT INTO trainers VALUES
+(1, 'Suresh', 'Java Full Stack', 50000),
+(2, 'Mohan', 'Python Programming', 45000),
+(3, 'Ravi', 'Data Science', 55000);
+
+INSERT INTO enrollments VALUES
+(1, 101, 1, 1, '2026-02-10', 30000, 'Paid'),
+(2, 102, 1, 1, '2026-02-11', 15000, 'Pending'),
+(3, 103, 1, 1, '2026-02-12', 30000, 'Paid'),
+(4, 104, 1, 1, '2026-02-13', 20000, 'Pending'),
+(5, 105, 1, 1, '2026-02-14', 30000, 'Paid'),
+(6, 106, 2, 2, '2026-02-15', 20000, 'Paid'),
+(7, 107, 2, 2, '2026-02-16', 10000, 'Pending'),
+(8, 108, 2, 2, '2026-02-17', 20000, 'Paid'),
+(9, 109, 2, 2, '2026-02-18', 15000, 'Pending'),
+(10, 110, 3, 3, '2026-02-19', 40000, 'Paid'),
+(11, 101, 3, 3, '2026-02-20', 20000, 'Pending'),
+(12, 102, 3, 3, '2026-02-21', 40000, 'Paid'),
+(13, 103, 4, 1, '2026-02-22', 15000, 'Paid'),
+(14, 104, 4, 2, '2026-02-23', 5000, 'Pending'),
+(15, 105, 5, 1, '2026-02-24', 10000, 'Paid');
+
+SELECT * FROM departments;
+
+SELECT * FROM students;
+
+SELECT * FROM courses;
+
+SELECT * FROM trainers;
+
+SELECT * FROM enrollments;
+
+SELECT s.*
+FROM students s
+JOIN enrollments e ON s.student_id = e.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE c.course_name = 'Java Full Stack';
+
+SELECT s.student_name, c.course_name, t.trainer_name
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id
+JOIN trainers t ON e.trainer_id = t.trainer_id;
+
+SELECT SUM(amount_paid) AS total_fees_collected
+FROM enrollments;
+
+SELECT s.student_name, c.course_name, c.course_fee,
+       e.amount_paid, (c.course_fee - e.amount_paid) AS pending_fee
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE e.status = 'Pending';
+
+SELECT c.course_name, COUNT(DISTINCT e.student_id) AS total_students
+FROM courses c
+LEFT JOIN enrollments e ON c.course_id = e.course_id
+GROUP BY c.course_id, c.course_name;
+
+SELECT t.trainer_name, COUNT(DISTINCT e.student_id) AS total_students
+FROM trainers t
+JOIN enrollments e ON t.trainer_id = e.trainer_id
+GROUP BY t.trainer_id, t.trainer_name
+ORDER BY total_students DESC
+LIMIT 1;
+
+SELECT c.course_name, COUNT(DISTINCT e.student_id) AS total_students
+FROM courses c
+JOIN enrollments e ON c.course_id = e.course_id
+GROUP BY c.course_id, c.course_name
+HAVING COUNT(DISTINCT e.student_id) > 3;
+
+SELECT s.student_id, s.student_name
+FROM students s
+LEFT JOIN enrollments e ON s.student_id = e.student_id
+WHERE e.enrollment_id IS NULL;
+
+SELECT s.student_id, s.student_name,
+       SUM(c.course_fee - e.amount_paid) AS total_pending_fee
+FROM students s
+JOIN enrollments e ON s.student_id = e.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE e.status = 'Pending'
+GROUP BY s.student_id, s.student_name;
+
+SELECT c.course_name, SUM(e.amount_paid) AS total_revenue
+FROM courses c
+JOIN enrollments e ON c.course_id = e.course_id
+GROUP BY c.course_id, c.course_name
+ORDER BY total_revenue DESC
+LIMIT 1;
