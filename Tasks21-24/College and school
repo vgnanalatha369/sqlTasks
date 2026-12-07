@@ -1,0 +1,54 @@
+CREATE DATABASE college_db;
+
+USE college_db;
+
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100)
+);
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    department_id INT,
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+INSERT INTO departments VALUES
+(1, 'CSE'),
+(2, 'ECE'),
+(3, 'IT'),
+(4, 'AI'),
+(5, 'MECH');
+
+INSERT INTO students VALUES
+(101, 'Rahul', 1),
+(102, 'Priya', 2),
+(103, 'Arjun', 1),
+(104, 'Sneha', 4),
+(105, 'Kiran', 3),
+(106, 'Anjali', 1),
+(107, 'Vijay', 2),
+(108, 'Divya', NULL);
+
+SELECT s.student_name, d.department_name
+FROM students s
+INNER JOIN departments d ON s.department_id = d.department_id;
+
+SELECT d.department_name, s.student_name
+FROM departments d
+LEFT JOIN students s ON d.department_id = s.department_id;
+
+SELECT s.student_name, d.department_name
+FROM students s
+INNER JOIN departments d ON s.department_id = d.department_id
+WHERE d.department_name = 'CSE';
+
+SELECT d.department_name, COUNT(s.student_id) AS total_students
+FROM departments d
+LEFT JOIN students s ON d.department_id = s.department_id
+GROUP BY d.department_id, d.department_name;
+
+SELECT student_id, student_name
+FROM students
+WHERE department_id IS NULL;
