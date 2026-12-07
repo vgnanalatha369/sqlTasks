@@ -1,0 +1,29 @@
+CREATE DATABASE library_db;
+
+USE library_db;
+
+CREATE TABLE books (
+    book_id INT PRIMARY KEY AUTO_INCREMENT,
+    book_name VARCHAR(150),
+    author VARCHAR(100),
+    category VARCHAR(50),
+    price DECIMAL(10,2),
+    available_copies INT
+);
+
+INSERT INTO books (book_name, author, category, price, available_copies) VALUES
+('Java Programming', 'James Gosling', 'Programming', 650.00, 10),
+('Python Basics', 'Guido van Rossum', 'Programming', 550.00, 15),
+('Database Management', 'Raghu Ramakrishnan', 'Database', 700.00, 8),
+('Web Development', 'Jon Duckett', 'Web Technology', 850.00, 12),
+('C Programming', 'Dennis Ritchie', 'Programming', 450.00, 20),
+('Operating Systems', 'Abraham Silberschatz', 'Computer Science', 900.00, 6),
+('Data Structures', 'Mark Allen Weiss', 'Computer Science', 750.00, 9),
+('SQL Fundamentals', 'John J. Patrick', 'Database', 500.00, 14),
+('Machine Learning', 'Tom Mitchell', 'Artificial Intelligence', 1000.00, 5),
+('Artificial Intelligence', 'Stuart Russell', 'Artificial Intelligence', 1200.00, 7);
+
+SELECT * FROM books;
+
+SELECT * FROM books
+WHERE category = 'Programming';
