@@ -1,0 +1,29 @@
+CREATE DATABASE hospital_db;
+
+USE hospital_db;
+
+CREATE TABLE patients (
+    patient_id INT PRIMARY KEY AUTO_INCREMENT,
+    patient_name VARCHAR(100),
+    age INT,
+    gender VARCHAR(20),
+    disease VARCHAR(100),
+    doctor_name VARCHAR(100),
+    admission_date DATE
+);
+
+INSERT INTO patients (patient_name, age, gender, disease, doctor_name, admission_date) VALUES
+('Rahul Kumar', 25, 'Male', 'Fever', 'Dr. Sharma', '2026-12-01'),
+('Priya Reddy', 30, 'Female', 'Diabetes', 'Dr. Kumar', '2026-12-02'),
+('Arjun Rao', 45, 'Male', 'Heart Disease', 'Dr. Mehta', '2026-12-03'),
+('Sneha Devi', 28, 'Female', 'Migraine', 'Dr. Sharma', '2026-12-04'),
+('Kiran Kumar', 50, 'Male', 'Blood Pressure', 'Dr. Ramesh', '2026-12-05'),
+('Anjali Singh', 35, 'Female', 'Asthma', 'Dr. Kumar', '2026-12-06'),
+('Vijay Reddy', 40, 'Male', 'Kidney Stone', 'Dr. Mehta', '2026-12-07'),
+('Divya Sharma', 22, 'Female', 'Anemia', 'Dr. Priya', '2026-12-08'),
+('Ramesh Babu', 60, 'Male', 'Arthritis', 'Dr. Ramesh', '2026-12-09'),
+('Pooja Verma', 32, 'Female', 'Skin Allergy', 'Dr. Priya', '2026-12-10');
+
+SELECT * FROM patients;
+
+SELECT patient_name, disease FROM patients;

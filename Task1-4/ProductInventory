@@ -1,0 +1,28 @@
+CREATE DATABASE inventory_db;
+
+USE inventory_db;
+
+CREATE TABLE products (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    price DECIMAL(10,2),
+    quantity INT,
+    supplier VARCHAR(100)
+);
+
+INSERT INTO products (product_name, category, price, quantity, supplier) VALUES
+('Laptop', 'Electronics', 55000.00, 10, 'Dell Suppliers'),
+('Mobile', 'Electronics', 18000.00, 25, 'Samsung Traders'),
+('Keyboard', 'Accessories', 800.00, 50, 'Tech World'),
+('Mouse', 'Accessories', 500.00, 60, 'Tech World'),
+('Monitor', 'Electronics', 12000.00, 15, 'HP Suppliers'),
+('Printer', 'Electronics', 15000.00, 8, 'Canon Traders'),
+('Notebook', 'Stationery', 50.00, 100, 'ABC Stationery'),
+('Pen', 'Stationery', 10.00, 200, 'ABC Stationery'),
+('Headphones', 'Accessories', 1500.00, 30, 'Audio World'),
+('Tablet', 'Electronics', 25000.00, 12, 'Samsung Traders');
+
+SELECT * FROM products;
+
+SELECT product_name, price FROM products;
