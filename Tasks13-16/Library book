@@ -1,0 +1,19 @@
+USE library_db;
+
+UPDATE books
+SET price = price * 1.05;
+
+UPDATE books
+SET available_copies = available_copies + 10
+WHERE book_id = 1;
+
+UPDATE books
+SET category = 'Science'
+WHERE book_id = 2;
+
+DELETE FROM books
+WHERE book_id = 3;
+
+SELECT * FROM books
+ORDER BY price DESC
+LIMIT 3;

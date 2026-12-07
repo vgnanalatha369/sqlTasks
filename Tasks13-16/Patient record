@@ -1,0 +1,19 @@
+USE hospital_db;
+
+UPDATE patients
+SET doctor_name = 'Dr. Sharma'
+WHERE patient_id = 1;
+
+UPDATE patients
+SET disease = 'Fever'
+WHERE patient_id = 2;
+
+DELETE FROM patients
+WHERE patient_id = 3;
+
+UPDATE patients
+SET admission_date = '2026-12-15'
+WHERE patient_id = 4;
+
+SELECT * FROM patients
+ORDER BY admission_date ASC;
