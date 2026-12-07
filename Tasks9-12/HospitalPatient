@@ -1,0 +1,16 @@
+USE hospital_db;
+
+SELECT * FROM patients
+WHERE age > 50;
+
+SELECT * FROM patients
+WHERE gender = 'Female';
+
+SELECT * FROM patients
+WHERE disease = 'Diabetes';
+
+SELECT * FROM patients
+WHERE admission_date BETWEEN '2026-12-01' AND '2026-12-10';
+
+SELECT * FROM patients
+WHERE doctor_name LIKE 'Dr. S%';

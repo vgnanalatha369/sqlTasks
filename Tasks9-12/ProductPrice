@@ -1,0 +1,18 @@
+USE inventory_db;
+
+UPDATE products
+SET price = price * 1.10;
+
+UPDATE products
+SET quantity = 50
+WHERE product_id = 1;
+
+UPDATE products
+SET category = 'Furniture'
+WHERE product_id = 1;
+
+DELETE FROM products
+WHERE quantity = 0;
+
+SELECT * FROM products
+ORDER BY price ASC;
