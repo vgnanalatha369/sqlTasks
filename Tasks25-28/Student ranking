@@ -1,0 +1,42 @@
+USE student_db;
+
+SELECT *
+FROM students
+WHERE marks = (
+    SELECT MAX(marks)
+    FROM students
+);
+
+SELECT *
+FROM students
+WHERE marks > (
+    SELECT AVG(marks)
+    FROM students
+);
+
+SELECT *
+FROM students
+WHERE marks = (
+    SELECT MAX(marks)
+    FROM students
+    WHERE marks < (
+        SELECT MAX(marks)
+        FROM students
+    )
+);
+
+SELECT *
+FROM students s
+WHERE marks = (
+    SELECT MAX(s2.marks)
+    FROM students s2
+    WHERE s2.department = s.department
+);
+
+SELECT department, AVG(marks) AS average_marks
+FROM students
+GROUP BY department
+HAVING AVG(marks) > (
+    SELECT AVG(marks)
+    FROM students
+);
